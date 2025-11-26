@@ -1,0 +1,25 @@
+# Daniel Peko Zadanie 2.
+import random
+import tkinter as tk
+
+N = int(input("Zadaj počet čísel: "))
+
+cisla_sucet = []
+for _ in range(N):
+    cislo = random.randint(1, 999)
+    sucet = sum(int(c) for c in str(cislo))
+    cisla_sucet.append((cislo, sucet))
+    print(f"{cislo} → {sucet}")
+
+root = tk.Tk()
+root.title("Číslo → súčet cifier")
+
+tk.Label(root, text="Číslo  |  Súčet cifier").pack()
+
+listbox = tk.Listbox(root, width=25)
+listbox.pack(padx=10, pady=10)
+
+for cislo, sucet in cisla_sucet:
+    listbox.insert(tk.END, f"{cislo} → {sucet}")
+
+root.mainloop()
